@@ -107,9 +107,9 @@ export default function Experience() {
                     {exp.title}
                   </h3>
                   <ul className="text-gray-600 dark:text-gray-200 text-sm mb-3 list-disc pl-4">
-                    {exp.description?.map((item, index) => (
+                    {/* {exp.description?.map((item, index) => (
                       <li key={index}>{item}</li>
-                    ))}
+                    ))} */}
                   </ul>
                 </div>
                 <div>
