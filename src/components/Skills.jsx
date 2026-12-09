@@ -1,6 +1,4 @@
 import React from "react";
-import Atropos from "atropos/react";
-import "atropos/css";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
@@ -29,108 +27,97 @@ const skills = [
   { name: "VS Code", slug: "./img_techstack/vsc.png", isCdn: false },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.035,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18, scale: 0.96 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.35,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 const Skills = () => {
   const { t } = useTranslation();
 
   return (
-    <motion.section
-      className="min-h-[70vh] max-w-7xl mx-auto flex flex-col items-center justify-center gap-10 py-16"
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.4, ease: "linear" }}
-    >
+    <section className="min-h-[70vh] max-w-7xl mx-auto flex flex-col items-center justify-center gap-10 py-16">
       {/* Header */}
       <motion.div
         className="text-center mb-6"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{
-          duration: 0.8,
-          ease: [0.25, 0.1, 0.25, 1], // cubic-bezier mượt
+          duration: 0.55,
+          ease: [0.22, 1, 0.36, 1],
         }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.2 }}
       >
-        <motion.h2
-          initial={{ scale: 0.95 }}
-          whileInView={{ scale: 1 }}
-          transition={{
-            duration: 0.6,
-            delay: 0.1,
-            ease: "easeOut",
-          }}
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-title-gradient"
-        >
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-title-gradient">
           {t("skills.title")}
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.6,
-            delay: 0.2,
-            ease: "easeOut",
-          }}
-          className="text-gray-600 dark:text-gray-200 mt-3 text-md"
-        >
+        <p className="text-gray-600 dark:text-gray-200 mt-3 text-md">
           {t("skills.description")}
-        </motion.p>
+        </p>
       </motion.div>
 
-      {/* Projects grid */}
+      {/* Skills grid */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.6,
-          delay: 0.2,
-          ease: "easeOut",
-        }}
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
         className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-5 w-full"
       >
-        {skills.map(({ name, slug, isCdn }, i) => (
-          <Atropos
-            key={i}
-            activeOffset={40}
-            shadowScale={1.05}
-            className="atropos-avatar w-[84px] h-[84px] md:w-[96px] md:h-[96px] lg:w-[120px] lg:h-[120px] xl:w-[144px] xl:h-[144px] animate-fade-in-up mx-auto"
+        {skills.map(({ name, slug, isCdn }) => (
+          <motion.div
+            key={name}
+            variants={itemVariants}
+            className="w-[84px] h-[84px] md:w-[96px] md:h-[96px] lg:w-[120px] lg:h-[120px] xl:w-[144px] xl:h-[144px] mx-auto"
           >
             <div
               className="group relative w-full h-full rounded-2xl 
-              bg-white/80 backdrop-blur-md border border-white/50 
+              bg-white/95 border border-gray-200/80 dark:border-gray-700/60 
               shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col items-center justify-center 
-              transition-all duration-700 hover:-translate-y-2 
-              hover:shadow-[0_0_25px_rgba(99,102,241,0.4)]"
+              transition-[transform,box-shadow,border-color] duration-300 ease-out will-change-transform
+              hover:-translate-y-1.5 hover:scale-[1.04] hover:border-indigo-400/80
+              hover:shadow-[0_10px_28px_rgba(99,102,241,0.28)]"
             >
-              {/* vòng sáng gradient chuyển động */}
-              <div
-                className="absolute inset-0 rounded-2xl border-[2px] border-transparent 
-                bg-[length:400%_400%] 
-                animate-gradient-border 
-                bg-gradient-to-r from-indigo-400 via-blue-400 to-purple-400 
-                opacity-0 group-hover:opacity-100 transition-all duration-700"
-              ></div>
-
               {/* icon */}
               <img
                 src={
                   isCdn ? `https://cdn.simpleicons.org/${slug}/${slug}` : slug
                 }
                 alt={name}
-                className="relative w-[45%] h-[45%] object-contain mb-2 
-                transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+                decoding="async"
+                className="relative z-10 w-[45%] h-[45%] object-contain mb-2 
+                transition-transform duration-300 ease-out group-hover:scale-110"
               />
 
               {/* text */}
-              <span className="text-sm font-medium text-neutral-700 dark:text-black/90 group-hover:text-indigo-600 transition-colors duration-300 relative z-10">
+              <span className="text-sm font-medium text-neutral-700 dark:text-black/90 group-hover:text-indigo-600 transition-colors duration-200 relative z-10">
                 {name}
               </span>
             </div>
-          </Atropos>
+          </motion.div>
         ))}
       </motion.div>
-    </motion.section>
+    </section>
   );
 };
 

@@ -8,13 +8,13 @@
     "contact": "Contact"
   },
   "introduction_greeting": {
-    "i_am": "Hi, I'm Khanh",
-    "description": "Hello! I'm Tran Duy Khanh, a Frontend Developer from Vietnam specializing in modern web technologies like React, Next.js and Tailwind CSS. I’m passionate about crafting clean, user-friendly interfaces and delivering great digital experiences.",
+    "i_am": "Hi, I'm Khanh 18+",
+    "description": "Hello! I'm Tran Duy Khanh, a Web Developer from Vietnam working across both Frontend (React, TypeScript, Next.js, Angular, and more) and Backend (Node.js with PostgreSQL, MongoDB, and more). I'm passionate about building clean interfaces and complete, reliable web applications.",
     "location": "Cau Giay, Ha Noi, Vietnam",
     "roles": [
-      "I'm a Frontend Developer",
-      "I like playing video games",
-      "And I love coding"
+      "I'm a Developer surviving the IT layoff storm",
+      "I like running and hitting the gym",
+      "And I !LIKE coding"
     ]
   },
   "button": {
@@ -23,7 +23,7 @@
   },
   "about_me": {
     "title": "About Me",
-    "description": "I have a passion for building innovative and impactful applications, and my goal is to become a skilled full-stack software engineer.",
+    "description": "As a Full-stack Developer, I am passionate about building innovative, high-impact applications—crafting seamless experiences from responsive frontends to reliable backend systems.",
     "info": {
       "name": "Name",
       "location": "Location",
@@ -57,7 +57,7 @@
           "Structured codebase with Zustand, React Query, and tsyringe (Dependency Injection) for high performance and clean architecture"
         ],
         "tech": [
-          "12/2025 - 05/2026"
+          "12/2025 - 07/2026"
         ]
       },
       {
@@ -303,5 +303,8 @@
     "updated_file": "ℹ Updated 1 file:",
     "success": "Success! Project initialization completed.",
     "welcome": "Welcome to khanhtd8998's portfolio!"
+  },
+  "footer": {
+    "rights": "All rights reserved."
   }
 }

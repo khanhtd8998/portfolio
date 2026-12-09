@@ -12,25 +12,35 @@ export default function Introduction() {
   const [reverse, setReverse] = useState(false);
   const { t } = useTranslation();
 
+  const currentText = t(roles[index]);
+
   useEffect(() => {
-    if (index === roles.length) return;
+    if (index === roles.length || !currentText) return;
+
+    if (!reverse && subIndex >= currentText.length) {
+      const pauseTimeout = setTimeout(() => {
+        setReverse(true);
+      }, 1000);
+      return () => clearTimeout(pauseTimeout);
+    }
+
+    if (reverse && subIndex <= 0) {
+      const nextTimeout = setTimeout(() => {
+        setReverse(false);
+        setIndex((prev) => (prev + 1) % roles.length);
+      }, 200);
+      return () => clearTimeout(nextTimeout);
+    }
 
     const timeout = setTimeout(
       () => {
         setSubIndex((prev) => prev + (reverse ? -1 : 1));
-        if (!reverse && subIndex === roles[index].length) {
-          setReverse(true);
-          setTimeout(() => { }, 1000);
-        } else if (reverse && subIndex === 0) {
-          setReverse(false);
-          setIndex((prev) => (prev + 1) % roles.length);
-        }
       },
-      reverse ? 50 : 120
+      reverse ? 40 : 80
     );
 
     return () => clearTimeout(timeout);
-  }, [subIndex, index, reverse]);
+  }, [subIndex, index, reverse, currentText]);
 
   const handleScrollToProjects = () => {
     const section = document.getElementById("project");
@@ -67,9 +77,9 @@ export default function Introduction() {
 
         <motion.h2
           variants={item}
-          className="text-xl font-semibold md:text-2xl text-gray-700 dark:text-gray-300 mb-5 h-[30px]"
+          className="text-xl font-semibold md:text-2xl text-gray-700 dark:text-gray-300 mb-5 min-h-[32px]"
         >
-          {t(roles[index]).substring(0, subIndex)}|
+          {currentText.substring(0, subIndex)}|
         </motion.h2>
 
         <motion.p

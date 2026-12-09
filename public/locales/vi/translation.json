@@ -8,13 +8,13 @@
     "contact": "Liên hệ"
   },
   "introduction_greeting": {
-    "i_am": "Xin chào, tôi là Khánh",
-    "description": "Xin chào! Tôi là Trần Duy Khánh, một lập trình viên Frontend đến từ Việt Nam, chuyên về các công nghệ web hiện đại như React, Next.js và Tailwind CSS. Tôi đam mê thiết kế giao diện gọn gàng, thân thiện với người dùng và mang lại trải nghiệm tuyệt vời.",
+    "i_am": "Xin chào, tôi là Khánh ",
+    "description": "Xin chào! Tôi là Trần Duy Khánh, một lập trình viên phát triển website đến từ Việt Nam, làm việc với cả Frontend (React, TypeScript, Next.js, Angular,...) và Backend (Node.js cùng PostgreSQL, MongoDB,...).",
     "location": "Cầu Giấy, Hà Nội, Việt Nam",
     "roles": [
-      "Tôi là Frontend Developer",
-      "Tôi thích chơi game",
-      "Và tôi rất thích lập trình"
+      "Developer đang sống sót giữa cơn bão layoff IT",
+      "Tôi thích chạy bộ, và độ vòng 1",
+      "Và tôi !THÍCH code, thích vibe code"
     ]
   },
   "button": {
@@ -23,7 +23,7 @@
   },
   "about_me": {
     "title": "Thông tin cá nhân",
-    "description": "Tôi có niềm đam mê xây dựng các ứng dụng sáng tạo và mang lại nhiều giá trị, và mục tiêu của tôi là trở thành một lập trình viên Full-stack.",
+    "description": "Là một lập trình viên Full-stack, tôi đam mê xây dựng các ứng dụng sáng tạo, hoàn thiện từ giao diện đến hệ thống backend để mang lại giá trị thực tế cho người dùng.",
     "info": {
       "name": "Tên",
       "location": "Địa chỉ",
@@ -57,7 +57,7 @@
           "Cấu trúc mã nguồn với Zustand, React Query và tsyringe (Dependency Injection) để đạt hiệu suất cao và kiến trúc sạch"
         ],
         "tech": [
-          "12/2025 - 05/2026"
+          "12/2025 - 07/2026"
         ]
       },
       {
@@ -295,5 +295,8 @@
     "updated_file": "ℹ Đã cập nhật 1 tệp:",
     "success": "Thành công! Khởi tạo dự án hoàn tất.",
     "welcome": "Chào mừng bạn đến với portfolio của khanhtd8998!!!"
+  },
+  "footer": {
+    "rights": "Bản quyền thuộc về tác giả."
   }
 }

@@ -6,6 +6,7 @@ import Project from "./components/Project";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import TerminalBackground from "./components/TerminalBackground";
+import Footer from "./components/Footer";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
@@ -23,25 +24,20 @@ function App() {
   const experienceRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShowScrollTop(true);
-        } else {
-          const rect = entry.boundingClientRect;
-          if (rect.top > 0) {
-            setShowScrollTop(false);
-          }
-        }
-      },
-      { threshold: 0.1 }
-    );
+    if (!isIntroDone) return;
 
-    if (experienceRef.current) observer.observe(experienceRef.current);
-
-    return () => {
-      if (experienceRef.current) observer.unobserve(experienceRef.current);
+    const handleScroll = () => {
+      if (experienceRef.current) {
+        const rect = experienceRef.current.getBoundingClientRect();
+        setShowScrollTop(rect.top <= window.innerHeight * 0.85);
+      } else {
+        setShowScrollTop(window.scrollY > 400);
+      }
     };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [isIntroDone]);
 
   const handleIntroEnd = () => {
@@ -51,7 +47,7 @@ function App() {
 
   return (
     <>
-      <div className="min-h-screen w-full bg-white dark:bg-black relative overflow-x-hidden">
+      <div className="min-h-screen w-full bg-white dark:bg-black relative overflow-x-clip">
         <div
           className="
     absolute inset-0 z-0
@@ -92,6 +88,7 @@ function App() {
                 <Contact />
               </section>
             </div>
+            <Footer />
             <AnimatePresence>
               {showScrollTop && <ScrollToTop />}
             </AnimatePresence>

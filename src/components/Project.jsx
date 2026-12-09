@@ -118,12 +118,12 @@ export default function Project() {
                 </div>
 
                 {/* Chi tiết như role / members / tasks */}
-                <ul className="text-gray-600 dark:text-gray-200 text-sm list-disc pl-4">
-                  {proj?.responsibilities?.map((item, index) => (
+                <ul className="text-gray-600 dark:text-gray-200 text-sm list-disc pl-4 py-3">
+                  {/* {proj?.responsibilities?.map((item, index) => (
                     <li className="my-0.5" key={index}>
                       {item}
                     </li>
-                  ))}
+                  ))} */}
                 </ul>
 
                 {/* Technologies (icon / badges) */}

@@ -49,9 +49,19 @@ export default function Header() {
     };
   }, [open]);
 
+  const clickLockRef = useRef(false);
+  const clickTimeoutRef = useRef(null);
+
   const handleScrollTo = (id) => {
     const element = document.getElementById(id);
     if (element) {
+      setActiveId(id);
+      clickLockRef.current = true;
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+      clickTimeoutRef.current = setTimeout(() => {
+        clickLockRef.current = false;
+      }, 800);
+
       const offset = -70;
       const top = element.getBoundingClientRect().top + window.scrollY + offset;
 
@@ -66,24 +76,49 @@ export default function Header() {
   };
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      {
-        root: null,
-        threshold: window.innerWidth < 1024 ? 0.2 : 0.4,
-        rootMargin: "-150px 0px -150px 0px",
-      }
-    );
+    const handleScroll = () => {
+      if (clickLockRef.current) return;
 
-    const sections = document.querySelectorAll("section[id]");
-    sections.forEach((sec) => observer.observe(sec));
-    return () => sections.forEach((sec) => observer.unobserve(sec));
+      const isAtBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 20;
+      if (isAtBottom) {
+        setActiveId(navItems[navItems.length - 1].id);
+        return;
+      }
+
+      const scrollOffset = 180;
+      let currentId = navItems[0].id;
+
+      for (const navItem of navItems) {
+        const el = document.getElementById(navItem.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= scrollOffset) {
+            currentId = navItem.id;
+          }
+        }
+      }
+
+      setActiveId(currentId);
+    };
+
+    const unlockOnUserInput = () => {
+      clickLockRef.current = false;
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("wheel", unlockOnUserInput, { passive: true });
+    window.addEventListener("touchmove", unlockOnUserInput, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", unlockOnUserInput);
+      window.removeEventListener("touchmove", unlockOnUserInput);
+      if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    };
   }, []);
 
   return (
