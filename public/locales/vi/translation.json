@@ -122,7 +122,7 @@
         "live": "#",
         "github": "#",
         "featured": true,
-        "image": "./img_project/etl.PNG",
+        "image": "./img_project/etl.png",
         "responsibilities": [
           "Xây dựng frontend cho nền tảng ETL di chuyển dữ liệu SQL/NoSQL.",
           "Tích hợp DAG flow designer (AntV X6) và SQL editor (CodeMirror).",
@@ -146,7 +146,7 @@
         "live": "#",
         "github": "#",
         "featured": true,
-        "image": "./img_project/otc.PNG",
+        "image": "./img_project/otc.png",
         "responsibilities": [
           "Xây dựng Admin Dashboard: quản lý người dùng, phê duyệt OTC, CMS.",
           "Phát triển Landing Page & Customer Portal (số dư, lệnh OTC, lịch sử).",

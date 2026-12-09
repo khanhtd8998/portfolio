@@ -122,7 +122,7 @@
         "live": "#",
         "github": "#",
         "featured": true,
-        "image": "./img_project/etl.PNG",
+        "image": "./img_project/etl.png",
         "responsibilities": [
           "Built frontend modules for an ETL & data migration platform (SQL/NoSQL).",
           "Implemented DAG flow designer (AntV X6) and in-browser SQL editor (CodeMirror).",
@@ -146,7 +146,7 @@
         "live": "#",
         "github": "#",
         "featured": true,
-        "image": "./img_project/otc.PNG",
+        "image": "./img_project/otc.png",
         "responsibilities": [
           "Built Admin Dashboard with modules for user management, OTC trading approval, and CMS (news, banners).",
           "Developed responsive Landing Page and Customer Portal (balance, OTC orders, transaction history).",
